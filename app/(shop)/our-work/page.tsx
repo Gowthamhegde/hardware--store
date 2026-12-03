@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Cable, Home, Speaker } from 'lucide-react';
+import JsonLd from '@/components/JsonLd';
+import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 
 const projects = [
   {
@@ -38,14 +41,23 @@ const projects = [
   },
 ];
 
-export const metadata = {
-  title: 'Our Work | VIGNESH Electrical Power House',
-  description: 'See the home theatre, electrical, and smart-home projects our products help bring together.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Our Work & Electrical Installations',
+  description:
+    'Explore home theatre rooms, electrical wiring installations, and smart home setups supplied by Vignesh Electricals (vigneshelectricals) in Bengaluru.',
+  path: '/our-work',
+  keywords: ['electrical installation Bengaluru', 'home theatre installation', 'smart home wiring'],
+});
 
 export default function OurWorkPage() {
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Our Work', path: '/our-work' },
+        ])}
+      />
       <section className="max-w-5xl mb-20 md:mb-28">
         <p className="font-mono text-xs tracking-[0.3em] text-signal uppercase mb-6">[ FIELD NOTES / 2026 ]</p>
         <h1 className="font-display text-5xl md:text-8xl font-bold uppercase tracking-tight text-cable-white max-w-4xl">

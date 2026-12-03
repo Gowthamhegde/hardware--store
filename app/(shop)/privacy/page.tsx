@@ -1,11 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { STORE_CONFIG } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Privacy Policy | VIGNESH Electrical Power House',
-  description: 'How VIGNESH Electrical Power House handles information from store visitors and customers.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy',
+  description: `How Vignesh Electricals (vigneshelectricals) — ${STORE_CONFIG.name} handles visitor and customer information.`,
+  path: '/privacy',
+});
 
 const sections = [
   {

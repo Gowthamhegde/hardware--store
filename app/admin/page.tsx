@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
 import AdminProductForm from '@/components/AdminProductForm';
 import { Database, Shield } from 'lucide-react';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Admin Dashboard',
+  description: 'Store administration dashboard.',
+  path: '/admin',
+  noIndex: true,
+});
 
 export default function AdminDashboard() {
   return (

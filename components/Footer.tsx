@@ -18,7 +18,7 @@ export default function Footer() {
               {STORE_CONFIG.name}
             </h3>
             <p className="font-mono text-xs text-aluminum/60 max-w-sm mb-6 leading-relaxed">
-              A hardware and electrical store for switches, cables, home theatre, and everyday electronic needs.
+              Vignesh Electricals (vigneshelectricals) — your local hardware and electrical store for switches, cables, home theatre, and everyday electronic needs.
             </p>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-signal animate-pulse-fast"></span>
@@ -54,11 +54,12 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
+                { label: 'All Products', href: '/shop' },
+                { label: 'Home Theatre', href: '/home-theatre' },
+                { label: 'Build a Setup', href: '/build-setup' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Our Work', href: '/our-work' },
                 { label: 'Contact', href: '/contact' },
-                { label: 'Shipping Specs', href: '#' },
-                { label: 'Return Policy', href: '#' },
               ].map((link) => (
                 <li key={link.label}>
                   <Link
@@ -84,9 +85,14 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <p className="font-mono text-xs text-aluminum/80">
+                <a href={`tel:+91${STORE_CONFIG.phone.replace(/\s+/g, '')}`} className="font-mono text-xs text-aluminum/80 hover:text-signal transition-colors">
                   {STORE_CONFIG.phone}
-                </p>
+                </a>
+              </li>
+              <li>
+                <address className="not-italic font-mono text-xs text-aluminum/60 leading-relaxed">
+                  {STORE_CONFIG.address.line2}, {STORE_CONFIG.address.city}, Karnataka {STORE_CONFIG.address.zip}
+                </address>
               </li>
             </ul>
           </div>

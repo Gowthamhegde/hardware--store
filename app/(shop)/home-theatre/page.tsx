@@ -1,20 +1,32 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SAMPLE_PRODUCTS } from '@/lib/sample-data';
 import { formatPrice } from '@/lib/utils';
 import { ShoppingCart, Speaker, ArrowLeft } from 'lucide-react';
 import TechnicalProductCard from '@/components/TechnicalProductCard';
+import JsonLd from '@/components/JsonLd';
+import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Home Theatre Systems | VIGNESH Electrical Power House',
-  description: 'Premium home theatre and audio setups for immersive experiences.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Home Theatre & Spatial Audio Systems',
+  description:
+    'Shop home theatre speakers, AV receivers, soundbars, and projectors at Vignesh Electricals (vigneshelectricals) — VIGNESH Electrical Power House, Bengaluru.',
+  path: '/home-theatre',
+  keywords: ['home theatre Bengaluru', 'AV receivers', 'Dolby Atmos speakers', 'Klipsch', 'Yamaha', 'Marantz'],
+});
 
 export default function HomeTheatrePage() {
   const products = SAMPLE_PRODUCTS.filter((p) => p.category === 'Home Theatre & Audio');
 
   return (
     <div className="min-h-screen bg-black text-cable-white font-sans selection:bg-live-red selection:text-white">
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Home Theatre & Audio', path: '/home-theatre' },
+        ])}
+      />
       {/* Cinematic Hero */}
       <div className="relative h-[80vh] w-full flex items-center justify-center overflow-hidden">
         {/* Deep ambient glow representing a dark room with a screen */}
