@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-inter: 'Inter';
+    --font-display: 'Space Grotesk';
+    --font-mono: 'JetBrains Mono';
     --background: #FFFFFF;
     --foreground: #111827;
     --enclosure: #F9FAFB;

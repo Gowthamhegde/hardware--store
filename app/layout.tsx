@@ -1,22 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from './providers';
 import JsonLd from '@/components/JsonLd';
 import { getSiteUrl, getStoreJsonLd, getWebSiteJsonLd, SEO_BRAND } from '@/lib/seo';
-
-const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
-const spaceGrotesk = Space_Grotesk({ 
-  weight: ['400', '500', '600', '700'],
-  subsets: ["latin"],
-  variable: '--font-display'
-});
-const jetbrainsMono = JetBrains_Mono({
-  weight: ['400', '500', '600'],
-  subsets: ["latin"],
-  variable: '--font-mono'
-});
 
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
@@ -87,8 +74,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className={`${inter.className} bg-enclosure text-cable-white antialiased`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
+      </head>
+      <body className="font-sans bg-enclosure text-cable-white antialiased">
         <JsonLd data={[getWebSiteJsonLd(), getStoreJsonLd()]} />
         <ThemeProvider>
           <div className="bg-orb-1" />
